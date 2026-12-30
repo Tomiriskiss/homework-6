@@ -39,7 +39,7 @@ export function PlantForm({ disabled, onAdd }: PlantFormProps) {
           maxLength={100}
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          placeholder="Например, монстера"
+          placeholder="фикус или кактус"      
         />
         <button type="submit" disabled={disabled || isSending}>
           {isSending ? 'Добавляем…' : 'Добавить'}
