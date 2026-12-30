@@ -7,7 +7,11 @@ interface PlantListProps {
 
 export function PlantList({ plants, isSearching }: PlantListProps) {
   if (plants.length === 0) {
-    return isSearching ? <p>Ничего не найдено.</p> : <p>Список пуст.</p>;
+    return isSearching ? (
+      <p>По вашему запросу ничего не нашлось. Попробуйте изменить название или сбросить фильтры.</p>
+    ) : (
+      <p>Список растений пока пуст — нажмите «Добавить растение», чтобы внести первую запись.</p>
+    );
   }
 
   return (
