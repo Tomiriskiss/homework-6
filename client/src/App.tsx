@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createPlant, fetchPlants, type Plant } from './api';
+import { PlantCounter } from './components/PlantCounter';
 import { PlantForm } from './components/PlantForm';
 import { PlantList } from './components/PlantList';
 import { PlantSearch } from './components/PlantSearch';
@@ -50,6 +51,7 @@ export function App() {
       {status === 'ready' && (
         <>
           <PlantSearch query={query} onChange={setQuery} />
+          <PlantCounter total={plants.length} />
           <PlantList plants={visiblePlants} isSearching={normalizedQuery !== ''} />
         </>
       )}
