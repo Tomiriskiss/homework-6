@@ -2,6 +2,8 @@ import { BadRequestException, Body, Controller, Get, Post } from '@nestjs/common
 import type { Plant } from './plant.js';
 import { PlantsService } from './plants.service.js';
 
+const MAX_TITLE_LENGTH = 100;
+
 @Controller('plants')
 export class PlantsController {
   constructor(private readonly plantsService: PlantsService) {}
@@ -13,10 +15,15 @@ export class PlantsController {
 
   @Post()
   create(@Body() body: { title?: unknown } | undefined): Plant {
-    const title = body?.title;
-    if (typeof title !== 'string' || title.trim() === '') {
+    const title = typeof body?.title === 'string' ? body.title.trim() : '';
+    if (title === '') {
       throw new BadRequestException('Название растения не может быть пустым');
     }
-    return this.plantsService.create(title.trim());
+    if (title.length > MAX_TITLE_LENGTH) {
+      throw new BadRequestException(
+        `Название растения не может быть длиннее ${MAX_TITLE_LENGTH} символов`,
+      );
+    }
+    return this.plantsService.create(title);
   }
 }

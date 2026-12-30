@@ -36,6 +36,7 @@ export function PlantForm({ disabled, onAdd }: PlantFormProps) {
       <div className="row">
         <input
           id="plant-title"
+          maxLength={100}
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           placeholder="Например, монстера"
